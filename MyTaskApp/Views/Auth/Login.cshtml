@@ -1,0 +1,57 @@
+﻿@model LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card p-4 shadow">
+
+            <h3 class="text-center mb-4">Login</h3>
+
+            <form asp-controller="Auth"
+                  asp-action="Login"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <!-- Email -->
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">Email</label>
+                    <input asp-for="Email"
+                           class="form-control"
+                           placeholder="email@example.com" />
+                    <span asp-validation-for="Email"
+                          class="text-danger small"></span>
+                </div>
+
+                <!-- Password -->
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label">Password</label>
+                    <input asp-for="Password"
+                           class="form-control"
+                           placeholder="Password" />
+                    <span asp-validation-for="Password"
+                          class="text-danger small"></span>
+                </div>
+
+                <!-- General Error -->
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger small mb-3"></div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Login Karo
+                </button>
+            </form>
+
+            <hr />
+            <p class="text-center mb-0">
+                Account nahi hai?
+                <a asp-controller="Auth" asp-action="Register">
+                    Register karo
+                </a>
+            </p>
+        </div>
+    </div>
+</div>

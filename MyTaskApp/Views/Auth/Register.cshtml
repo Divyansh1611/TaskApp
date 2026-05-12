@@ -1,0 +1,75 @@
+﻿@model RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-5">
+        <div class="card p-4 shadow">
+
+            <h3 class="text-center mb-4">Register</h3>
+
+            <form asp-controller="Auth"
+                  asp-action="Register"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <!-- Full Name -->
+                <div class="mb-3">
+                    <label asp-for="FullName" class="form-label">Full Name</label>
+                    <input asp-for="FullName"
+                           class="form-control"
+                           placeholder="Apna naam" />
+                    <span asp-validation-for="FullName"
+                          class="text-danger small"></span>
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">Email</label>
+                    <input asp-for="Email"
+                           class="form-control"
+                           placeholder="email@example.com" />
+                    <span asp-validation-for="Email"
+                          class="text-danger small"></span>
+                </div>
+
+                <!-- Password -->
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label">Password</label>
+                    <input asp-for="Password"
+                           class="form-control"
+                           placeholder="Min 6 characters" />
+                    <span asp-validation-for="Password"
+                          class="text-danger small"></span>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="mb-3">
+                    <label asp-for="ConfirmPassword" class="form-label">
+                        Confirm Password
+                    </label>
+                    <input asp-for="ConfirmPassword"
+                           class="form-control"
+                           placeholder="Wahi password dobara" />
+                    <span asp-validation-for="ConfirmPassword"
+                          class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn btn-success w-100">
+                    Account Banao
+                </button>
+            </form>
+
+            <hr />
+            <p class="text-center mb-0">
+                Already account hai?
+                <a asp-controller="Auth" asp-action="Login">
+                    Login karo
+                </a>
+            </p>
+        </div>
+    </div>
+</div>

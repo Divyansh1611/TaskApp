@@ -1,0 +1,132 @@
+﻿@model List<TaskItem>
+@{
+    ViewData["Title"] = "My Tasks";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- HEADER -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="fw-bold">Namaste, @ViewBag.UserName!</h4>
+        <small class="text-muted">Tumhari saari tasks</small>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">
+        + Nayi Task
+    </a>
+</div>
+
+<!-- STATS -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-center p-3 bg-primary text-white">
+            <h2>@ViewBag.TotalTasks</h2>
+            <small>Total</small>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center p-3 bg-warning">
+            <h2>@ViewBag.PendingTasks</h2>
+            <small>Pending</small>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center p-3 bg-success text-white">
+            <h2>@ViewBag.CompletedTasks</h2>
+            <small>Completed</small>
+        </div>
+    </div>
+</div>
+
+<!-- FILTERS -->
+<div class="d-flex gap-2 mb-3">
+    <a asp-action="Index" asp-route-filter="all"
+       class="btn btn-sm @(ViewBag.Filter == "all" ? "btn-dark" : "btn-outline-dark")">
+        All
+    </a>
+    <a asp-action="Index" asp-route-filter="pending"
+       class="btn btn-sm @(ViewBag.Filter == "pending" ? "btn-warning" : "btn-outline-warning")">
+        Pending
+    </a>
+    <a asp-action="Index" asp-route-filter="completed"
+       class="btn btn-sm @(ViewBag.Filter == "completed" ? "btn-success" : "btn-outline-success")">
+        Completed
+    </a>
+    <a asp-action="Index" asp-route-filter="high"
+       class="btn btn-sm @(ViewBag.Filter == "high" ? "btn-danger" : "btn-outline-danger")">
+        High Priority
+    </a>
+</div>
+
+<!-- TASKS LIST -->
+@if (!Model.Any())
+{
+    <div class="card p-5 text-center text-muted">
+        <p>Koi task nahi! <a asp-action="Create">Nayi task banao</a></p>
+    </div>
+}
+
+@foreach (var task in Model)
+{
+    <div class="card mb-2 p-3 @(task.IsCompleted ? "opacity-50" : "")">
+        <div class="d-flex justify-content-between align-items-center">
+
+            <!-- Task Info -->
+            <div>
+                <span class="fw-semibold
+                    @(task.IsCompleted ? "text-decoration-line-through" : "")">
+                    @task.Title
+                </span>
+
+                <!-- Priority Badge -->
+                <span class="badge ms-2
+                    @(task.Priority == Priority.High   ? "bg-danger"  :
+                      task.Priority == Priority.Medium ? "bg-warning text-dark" :
+                                                         "bg-success")">
+                    @task.Priority
+                </span>
+
+                @if (!string.IsNullOrEmpty(task.Description))
+                {
+                    <small class="text-muted d-block">@task.Description</small>
+                }
+
+                <small class="@(task.DueDate < DateTime.Today && !task.IsCompleted
+                                ? "text-danger" : "text-muted")">
+                    Due: @task.DueDate.ToString("dd MMM yyyy")
+                    @if (task.DueDate < DateTime.Today && !task.IsCompleted)
+                    {
+                        <span>(Overdue!)</span>
+                    }
+                </small>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex gap-1">
+
+                <!-- Toggle Complete -->
+                <form asp-action="ToggleComplete"
+                      asp-route-id="@task.Id"
+                      method="post">
+                    @Html.AntiForgeryToken()
+                    <button class="btn btn-sm
+                        @(task.IsCompleted ? "btn-outline-secondary" : "btn-outline-success")">
+                        @(task.IsCompleted ? "Undo" : "Done")
+                    </button>
+                </form>
+
+                <!-- Edit -->
+                <a asp-action="Edit" asp-route-id="@task.Id"
+                   class="btn btn-sm btn-outline-primary">Edit</a>
+
+                <!-- Delete -->
+                <form asp-action="Delete"
+                      asp-route-id="@task.Id"
+                      method="post"
+                      onsubmit="return confirm('Delete karni hai?')">
+                    @Html.AntiForgeryToken()
+                    <button class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+}
